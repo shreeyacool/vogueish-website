@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VOGUEISH — Redefine Your Silhouette</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #efe5d2;
+      --bone: #dfd0b8;
+      --charcoal: #1c1510;
+      --espresso: #26180e;
+      --gold: #b07d2e;
+      --gold-light: #cc9e46;
+      --rust: #8c3a1a;
+      --muted: #6a5440;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --display: 'Bebas Neue', sans-serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      background-image: radial-gradient(ellipse at 80% 0%, rgba(176,125,46,0.07) 0%, transparent 60%),
+                        radial-gradient(ellipse at 10% 90%, rgba(140,58,26,0.05) 0%, transparent 50%);
+      color: var(--charcoal);
+      font-family: var(--sans);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease, background 0.2s;
+      mix-blend-mode: multiply;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1px solid var(--charcoal);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.35s cubic-bezier(.25,.46,.45,.94), opacity 0.2s;
+      opacity: 0.5;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 60px;
+      mix-blend-mode: normal;
+      background: transparent;
+      transition: background 0.4s, padding 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(239,229,210,0.96);
+      backdrop-filter: blur(8px);
+      padding: 16px 60px;
+      border-bottom: 1px solid var(--bone);
+    }
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 2rem;
+      letter-spacing: 0.12em;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-action {
+      display: flex; align-items: center; gap: 20px;
+    }
+    .nav-action span {
+      font-size: 0.75rem; letter-spacing: 0.15em;
+      text-transform: uppercase; font-weight: 500;
+      color: var(--muted); cursor: pointer;
+    }
+    .nav-bag {
+      width: 36px; height: 36px;
+      border: 1px solid var(--charcoal);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .nav-bag:hover { background: var(--charcoal); }
+    .nav-bag:hover svg { stroke: var(--cream); }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-left {
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 60px 80px;
+      position: relative; z-index: 2;
+    }
+    .hero-label {
+      font-size: 0.7rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 24px;
+      opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+    }
+    .hero-title {
+      font-family: var(--display);
+      font-size: clamp(5rem, 9vw, 10rem);
+      line-height: 0.9;
+      letter-spacing: 0.04em;
+      color: var(--charcoal);
+      margin-bottom: 32px;
+      opacity: 0; animation: fadeUp 0.9s 0.5s forwards;
+    }
+    .hero-title em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.65em;
+      color: var(--rust);
+      display: block;
+    }
+    .hero-sub {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 340px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+      opacity: 0; animation: fadeUp 0.9s 0.7s forwards;
+    }
+    .hero-cta {
+      display: flex; gap: 20px; align-items: center;
+      opacity: 0; animation: fadeUp 0.9s 0.9s forwards;
+    }
+    .btn-primary {
+      background: var(--charcoal);
+      color: var(--cream);
+      padding: 16px 42px;
+      font-size: 0.72rem; letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: none; cursor: pointer;
+      font-family: var(--sans); font-weight: 500;
+      transition: background 0.3s, color 0.3s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold); color: var(--charcoal); }
+    .btn-outline {
+      color: var(--charcoal);
+      font-size: 0.72rem; letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-family: var(--sans); font-weight: 500;
+      cursor: pointer; text-decoration: none;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .btn-outline::before {
+      content: '';
+      width: 28px; height: 1px;
+      background: var(--charcoal);
+      transition: width 0.3s;
+    }
+    .btn-outline:hover::before { width: 42px; }
+
+    .hero-right {
+      position: relative; overflow: hidden;
+      opacity: 0; animation: fadeIn 1.2s 0.2s forwards;
+    }
+    .hero-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: sepia(12%) contrast(1.04) brightness(1.0) saturate(0.92);
+    }
+    .hero-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--cream) 0%, rgba(239,229,210,0.08) 22%, transparent 45%),
+                  linear-gradient(to top, rgba(28,21,16,0.18) 0%, transparent 35%);
+    }
+    .hero-scroll {
+      position: absolute; bottom: 40px; right: 60px;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      opacity: 0; animation: fadeIn 1s 1.5s forwards;
+      z-index: 10;
+    }
+    .hero-scroll span {
+      font-size: 0.65rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--muted);
+      writing-mode: vertical-rl;
+    }
+    .scroll-line {
+      width: 1px; height: 60px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      background: var(--charcoal);
+      padding: 18px 0;
+      overflow: hidden;
+      border-top: 1px solid #333; border-bottom: 1px solid #333;
+    }
+    .marquee-track {
+      display: flex; width: max-content;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-item {
+      white-space: nowrap;
+      font-family: var(--serif);
+      font-size: 1rem;
+      color: var(--bone);
+      padding: 0 40px;
+      letter-spacing: 0.06em;
+    }
+    .marquee-dot {
+      color: var(--gold);
+      padding: 0 4px;
+    }
+
+    /* FEATURED */
+    .section { padding: 120px 60px; }
+    .section-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 64px;
+    }
+    .section-label {
+      font-size: 0.68rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      line-height: 0.95; letter-spacing: 0.04em;
+      color: var(--charcoal);
+    }
+    .section-title em {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--muted);
+    }
+    .see-all {
+      font-size: 0.72rem; letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--charcoal); text-decoration: none;
+      display: flex; align-items: center; gap: 10px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--charcoal);
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .see-all:hover { color: var(--gold); border-color: var(--gold); }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .product-card {
+      position: relative; overflow: hidden; cursor: pointer;
+    }
+    .product-card:nth-child(2) { margin-top: 48px; }
+    .product-card:nth-child(4) { margin-top: 72px; }
+
+    .card-img-wrap {
+      aspect-ratio: 3/4;
+      overflow: hidden; position: relative;
+      background: var(--bone);
+    }
+    .card-img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s cubic-bezier(.25,.46,.45,.94), filter 0.4s;
+      filter: sepia(18%) contrast(1.04) brightness(0.97);
+    }
+    .product-card:hover .card-img {
+      transform: scale(1.06);
+      filter: sepia(6%) contrast(1.06) brightness(0.99);
+    }
+    .card-badge {
+      position: absolute; top: 16px; left: 16px;
+      background: var(--charcoal); color: var(--cream);
+      font-size: 0.62rem; letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+    }
+    .card-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 20px;
+      background: linear-gradient(to top, rgba(26,24,20,0.7), transparent);
+      opacity: 0; transition: opacity 0.4s;
+      display: flex; justify-content: center;
+    }
+    .product-card:hover .card-overlay { opacity: 1; }
+    .card-btn {
+      background: var(--cream); color: var(--charcoal);
+      padding: 10px 28px; font-size: 0.68rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      border: none; cursor: pointer; font-family: var(--sans);
+      font-weight: 500; transition: background 0.2s;
+    }
+    .card-btn:hover { background: var(--gold); }
+
+    .card-info { padding: 18px 4px 0; }
+    .card-name {
+      font-family: var(--serif);
+      font-size: 1.05rem; color: var(--charcoal);
+      margin-bottom: 4px; font-weight: 400;
+    }
+    .card-type {
+      font-size: 0.7rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .card-price {
+      font-size: 0.9rem; font-weight: 500;
+      color: var(--charcoal);
+    }
+    .card-price span { color: var(--rust); font-size: 0.8rem; margin-left: 6px; }
+
+    /* EDITORIAL BANNER */
+    .editorial {
+      margin: 0 60px 120px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      overflow: hidden; height: 600px;
+      position: relative;
+    }
+    .editorial-img-wrap {
+      overflow: hidden; position: relative;
+    }
+    .editorial-img {
+      width: 100%; height: 100%; object-fit: cover;
+      object-position: center top;
+      filter: sepia(10%) contrast(1.06) brightness(0.93) saturate(0.9);
+      transition: transform 0.8s ease;
+    }
+    .editorial:hover .editorial-img { transform: scale(1.04); }
+    .editorial-content {
+      background: var(--espresso);
+      display: flex; flex-direction: column;
+      justify-content: center; padding: 80px;
+    }
+    .editorial-tag {
+      font-size: 0.65rem; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 24px;
+    }
+    .editorial-title {
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 4vw, 4.5rem);
+      line-height: 0.92; letter-spacing: 0.04em;
+      color: var(--cream); margin-bottom: 28px;
+    }
+    .editorial-title em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.75em; color: var(--gold-light);
+      display: block;
+    }
+    .editorial-desc {
+      font-family: var(--serif);
+      font-size: 1rem; color: #c8baa0;
+      line-height: 1.75; max-width: 340px;
+      margin-bottom: 40px;
+    }
+    .btn-light {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 14px 38px;
+      font-size: 0.72rem; letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer; font-family: var(--sans);
+      font-weight: 500; transition: all 0.3s;
+      width: fit-content;
+    }
+    .btn-light:hover {
+      background: var(--gold); border-color: var(--gold);
+      color: var(--charcoal);
+    }
+
+    /* CATEGORIES */
+    .categories { padding: 0 60px 120px; }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 300px 300px;
+      gap: 16px;
+    }
+    .cat-item {
+      position: relative; overflow: hidden; cursor: pointer;
+    }
+    .cat-item:first-child { grid-row: span 2; }
+    .cat-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: sepia(25%) brightness(0.82) contrast(1.04);
+      transition: transform 0.6s ease, filter 0.4s;
+    }
+    .cat-item:hover .cat-img {
+      transform: scale(1.05);
+      filter: sepia(5%) brightness(0.9);
+    }
+    .cat-label {
+      position: absolute; bottom: 24px; left: 24px;
+    }
+    .cat-label h3 {
+      font-family: var(--display);
+      font-size: 2rem; letter-spacing: 0.06em;
+      color: var(--cream);
+    }
+    .cat-label p {
+      font-size: 0.7rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: rgba(245,240,232,0.7);
+    }
+
+    /* TESTIMONIALS */
+    .testimonials {
+      background: var(--espresso);
+      padding: 120px 60px;
+      text-align: center;
+    }
+    .testimonials .section-label { color: var(--gold-light); }
+    .testimonials .section-title { color: var(--cream); margin-bottom: 80px; }
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      text-align: left;
+    }
+    .review-card {
+      padding: 40px;
+      border: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+    }
+    .review-card::before {
+      content: '"';
+      font-family: var(--serif);
+      font-size: 6rem; line-height: 0.8;
+      color: var(--gold); opacity: 0.3;
+      position: absolute; top: 20px; left: 30px;
+    }
+    .review-text {
+      font-family: var(--serif);
+      font-size: 1rem; color: #c8baa0;
+      line-height: 1.8; margin-bottom: 28px;
+      padding-top: 40px;
+    }
+    .reviewer { display: flex; align-items: center; gap: 14px; }
+    .reviewer-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%; background: var(--muted);
+      overflow: hidden;
+    }
+    .reviewer-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .reviewer-name {
+      font-size: 0.8rem; font-weight: 500;
+      color: var(--cream); letter-spacing: 0.05em;
+    }
+    .reviewer-handle {
+      font-size: 0.68rem; color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+    .stars { color: var(--gold); font-size: 0.75rem; margin-bottom: 4px; }
+
+    /* NEWSLETTER */
+    .newsletter {
+      padding: 120px 60px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .newsletter-left .section-title { margin-bottom: 20px; }
+    .newsletter-desc {
+      font-family: var(--serif);
+      font-size: 1.05rem; color: var(--muted);
+      line-height: 1.7;
+    }
+    .newsletter-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: flex; gap: 0; }
+    .form-row input {
+      flex: 1;
+      background: transparent;
+      border: 1px solid var(--charcoal); border-right: none;
+      padding: 16px 20px;
+      font-family: var(--sans); font-size: 0.85rem;
+      color: var(--charcoal);
+      outline: none;
+    }
+    .form-row input::placeholder { color: var(--muted); }
+    .form-row input:focus { border-color: var(--gold); }
+    .form-row button {
+      background: var(--charcoal); color: var(--cream);
+      border: 1px solid var(--charcoal);
+      padding: 16px 32px;
+      font-size: 0.72rem; letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer; font-family: var(--sans);
+      transition: background 0.3s;
+      white-space: nowrap;
+    }
+    .form-row button:hover { background: var(--gold); border-color: var(--gold); color: var(--charcoal); }
+    .form-note {
+      font-size: 0.7rem; color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .newsletter-perks { display: flex; flex-direction: column; gap: 24px; }
+    .perk { display: flex; gap: 16px; align-items: flex-start; }
+    .perk-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: var(--bone);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .perk-text h4 {
+      font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.05em; margin-bottom: 4px;
+    }
+    .perk-text p {
+      font-size: 0.75rem; color: var(--muted); line-height: 1.5;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--charcoal);
+      padding: 80px 60px 40px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px; padding-bottom: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand .footer-logo {
+      font-family: var(--display);
+      font-size: 2.4rem;
+      letter-spacing: 0.1em; color: var(--cream);
+      margin-bottom: 20px; display: block;
+    }
+    .footer-brand p {
+      font-family: var(--serif);
+      font-size: 0.95rem; color: #8a7e6e;
+      line-height: 1.7; max-width: 260px;
+    }
+    .footer-socials {
+      display: flex; gap: 12px; margin-top: 28px;
+    }
+    .social-link {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+    .social-link:hover { border-color: var(--gold); background: var(--gold); }
+    .footer-col h4 {
+      font-size: 0.68rem; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--cream);
+      margin-bottom: 24px; font-weight: 500;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul a {
+      font-size: 0.85rem; color: #7a7060;
+      text-decoration: none; transition: color 0.2s;
+      font-family: var(--serif);
+    }
+    .footer-col ul a:hover { color: var(--gold); }
+    .footer-bottom {
+      padding-top: 32px;
+      display: flex; justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copy {
+      font-size: 0.7rem; color: #4a4030;
+      letter-spacing: 0.08em;
+    }
+    .footer-legal {
+      display: flex; gap: 28px;
+    }
+    .footer-legal a {
+      font-size: 0.7rem; color: #4a4030;
+      text-decoration: none; letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+    .footer-legal a:hover { color: var(--gold); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* Hover underline for nav */
+    a { cursor: none; }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">VOGUEISH</a>
+    <ul class="nav-links">
+      <li><a href="#featured">Collections</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#editorial">Editorial</a></li>
+      <li><a href="#">Lookbook</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="nav-action">
+      <span>Search</span>
+      <span>Account</span>
+      <div class="nav-bag">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-label">SS 2026 — New Arrivals</div>
+      <h1 class="hero-title">
+        WEAR YOUR
+        <em>Narrative</em>
+      </h1>
+      <p class="hero-sub">Where couture meets the street. Each piece is a statement, each silhouette a story only you can tell.</p>
+      <div class="hero-cta">
+        <a href="#featured" class="btn-primary">Explore Now</a>
+        <a href="#editorial" class="btn-outline">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="hero.jpg" alt="Hero Fashion" class="hero-img"/>
+      <div class="hero-img-overlay"></div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">New Season Arrivals<span class="marquee-dot"> ✦ </span></span>
+      <span class="marquee-item">Curated for the Bold<span class="marquee-dot"> ✦ </span></span>
+      <span class="marquee-item">SS 2026 Collection<span class="marquee-dot"> ✦ </span></span>
+      <span class="marquee-item">Timeless Silhouettes<span class="marquee-dot"> ✦ </span></span>
+      <span class="marquee-item">Free Shipping Over ₹4999<span class="marquee-dot"> ✦ </span></span>
+      <span class="marquee-item">Exclusive Members Access<span class="marquee-dot"> ✦ </span></span>
+      <span class="marquee-item">New Season Arrivals<span class="marquee-dot"> ✦ </span></span>
+      <span class="marquee-item">Curated for the Bold<span class="marquee-dot"> ✦ </span></span>
+      <span class="marquee-item">SS 2026 Collection<span class="marquee-dot"> ✦ </span></span>
+      <span class="marquee-item">Timeless Silhouettes<span class="marquee-dot"> ✦ </span></span>
+      <span class="marquee-item">Free Shipping Over ₹4999<span class="marquee-dot"> ✦ </span></span>
+      <span class="marquee-item">Exclusive Members Access<span class="marquee-dot"> ✦ </span></span>
+    </div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section" id="featured">
+    <div class="section-header">
+      <div>
+        <div class="section-label">New Arrivals</div>
+        <div class="section-title">THE <em>Season</em><br>EDIT</div>
+      </div>
+      <a href="#" class="see-all">View All →</a>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <div class="card-img-wrap">
+          <span class="card-badge">New</span>
+          <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=600&q=80&fit=crop" alt="Draped Blazer" class="card-img"/>
+          <div class="card-overlay"><button class="card-btn">Quick Add</button></div>
+        </div>
+        <div class="card-info">
+          <div class="card-type">Outerwear</div>
+          <div class="card-name">Asymmetric Draped Blazer</div>
+          <div class="card-price">₹8,499</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1581338834647-b0fb40704e21?w=600&q=80&fit=crop" alt="Slip Dress" class="card-img"/>
+          <div class="card-overlay"><button class="card-btn">Quick Add</button></div>
+        </div>
+        <div class="card-info">
+          <div class="card-type">Dresses</div>
+          <div class="card-name">Bias-Cut Silk Slip Dress</div>
+          <div class="card-price">₹6,299 <span>₹7,800</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-img-wrap">
+          <span class="card-badge">Bestseller</span>
+          <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=80&fit=crop&crop=top" alt="Wide Trousers" class="card-img"/>
+          <div class="card-overlay"><button class="card-btn">Quick Add</button></div>
+        </div>
+        <div class="card-info">
+          <div class="card-type">Trousers</div>
+          <div class="card-name">High-Rise Wide Leg Pants</div>
+          <div class="card-price">₹4,999</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1554412933-514a83d2f3c8?w=600&q=80&fit=crop" alt="Knit Top" class="card-img"/>
+          <div class="card-overlay"><button class="card-btn">Quick Add</button></div>
+        </div>
+        <div class="card-info">
+          <div class="card-type">Tops</div>
+          <div class="card-name">Open-Back Merino Knit Top</div>
+          <div class="card-price">₹3,799</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDITORIAL BANNER -->
+  <section class="editorial" id="editorial">
+    <div class="editorial-img-wrap">
+      <img src="editorial.jpg" alt="Editorial" class="editorial-img"/>
+    </div>
+    <div class="editorial-content">
+      <div class="editorial-tag">Editorial ✦ SS 2026</div>
+      <h2 class="editorial-title">
+        THE ART
+        <em>of Becoming</em>
+      </h2>
+      <p class="editorial-desc">
+        Fashion isn't just clothing — it's a language. Our SS 2026 collection speaks in silhouettes, in textures, in the quiet confidence of a perfectly draped hem.
+      </p>
+      <button class="btn-light">Read the Story</button>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories" id="categories">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Shop by Category</div>
+        <div class="section-title">FIND YOUR <em>Fit</em></div>
+      </div>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-item">
+        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&q=80&fit=crop" alt="Women" class="cat-img"/>
+        <div class="cat-label"><h3>WOMEN</h3><p>248 Styles</p></div>
+      </div>
+      <div class="cat-item">
+        <img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=600&q=80&fit=crop" alt="Men" class="cat-img"/>
+        <div class="cat-label"><h3>MEN</h3><p>184 Styles</p></div>
+      </div>
+      <div class="cat-item">
+        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80&fit=crop" alt="Accessories" class="cat-img"/>
+        <div class="cat-label"><h3>BAGS</h3><p>96 Pieces</p></div>
+      </div>
+      <div class="cat-item">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80&fit=crop" alt="Shoes" class="cat-img"/>
+        <div class="cat-label"><h3>SHOES</h3><p>72 Styles</p></div>
+      </div>
+      <div class="cat-item">
+        <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&q=80&fit=crop" alt="Eyewear" class="cat-img"/>
+        <div class="cat-label"><h3>EYEWEAR</h3><p>40 Styles</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-label">Client Love</div>
+    <div class="section-title">WHAT THEY <em>Say</em></div>
+    <div class="review-grid">
+      <div class="review-card">
+        <p class="review-text">The Asymmetric Blazer is everything. I've received more compliments wearing Vogueish than anything else in my wardrobe. The fabric quality is unmatched.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar"><img src="https://i.pravatar.cc/100?img=47" alt=""/></div>
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="reviewer-name">Priya Sharma</div>
+            <div class="reviewer-handle">@priyastyles</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <p class="review-text">Ordered three pieces for a trip to Paris — I didn't want to wear anything else the whole time. Vogueish feels like couture without the intimidation.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar"><img src="https://i.pravatar.cc/100?img=31" alt=""/></div>
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="reviewer-name">Aarav Mehta</div>
+            <div class="reviewer-handle">@aaravfashion</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <p class="review-text">The Silk Slip Dress is worth every rupee. Drapes beautifully, ships fast, and the packaging itself feels like unwrapping a gift. I'm a lifelong customer.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar"><img src="https://i.pravatar.cc/100?img=56" alt=""/></div>
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="reviewer-name">Zara Khan</div>
+            <div class="reviewer-handle">@zarakhanstyle</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="newsletter-left">
+      <div class="section-label">Stay In The Loop</div>
+      <div class="section-title">JOIN THE<br><em>Inner Circle</em></div>
+      <p class="newsletter-desc">Early access to collections, styling notes, and invitations to exclusive events — all in your inbox.</p>
+    </div>
+    <div class="newsletter-right">
+      <div class="newsletter-form">
+        <div class="form-row">
+          <input type="email" placeholder="Your email address"/>
+          <button>Subscribe</button>
+        </div>
+        <p class="form-note">No spam, only beauty. Unsubscribe anytime.</p>
+        <div class="newsletter-perks">
+          <div class="perk">
+            <div class="perk-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="perk-text">
+              <h4>Early Access</h4>
+              <p>Shop new arrivals before anyone else</p>
+            </div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div class="perk-text">
+              <h4>Members-Only Deals</h4>
+              <p>Exclusive discounts and styling offers</p>
+            </div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <div class="perk-text">
+              <h4>Free Shipping</h4>
+              <p>On all orders above ₹4,999</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US -->
+  <section id="about" style="padding: 120px 60px; background: var(--bone); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+    <div style="position: relative; overflow: hidden; height: 520px;">
+      <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80&fit=crop" alt="About Vogueish" style="width:100%;height:100%;object-fit:cover;filter:sepia(12%);"/>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(to top,rgba(26,24,20,0.5),transparent);"></div>
+      <div style="position:absolute;bottom:28px;left:28px;font-family:var(--display);font-size:3.5rem;letter-spacing:0.06em;color:var(--cream);line-height:1;">EST.<br>2019</div>
+    </div>
+    <div>
+      <div style="font-size:0.68rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Our Story</div>
+      <h2 style="font-family:var(--display);font-size:clamp(2.6rem,4.5vw,4.2rem);line-height:0.93;letter-spacing:0.04em;color:var(--charcoal);margin-bottom:28px;">FASHION<br>WITH A <span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:var(--rust);">Soul</span></h2>
+      <p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.05rem;color:var(--muted);line-height:1.8;margin-bottom:20px;">Vogueish was born in Mumbai in 2019 with a single belief — that fashion should feel as extraordinary as the person wearing it. We design for the bold, the curious, and those who refuse to dress like everyone else.</p>
+      <p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.05rem;color:var(--muted);line-height:1.8;margin-bottom:40px;">Each collection is crafted with ethically sourced fabrics, partnering with artisans across India to bring textures and techniques that carry a story of their own.</p>
+      <div style="display:flex;gap:48px;margin-bottom:40px;">
+        <div><div style="font-family:var(--display);font-size:2.8rem;color:var(--charcoal);letter-spacing:0.04em;">600+</div><div style="font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);">Styles Created</div></div>
+        <div><div style="font-family:var(--display);font-size:2.8rem;color:var(--charcoal);letter-spacing:0.04em;">40K+</div><div style="font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);">Happy Clients</div></div>
+        <div><div style="font-family:var(--display);font-size:2.8rem;color:var(--charcoal);letter-spacing:0.04em;">12</div><div style="font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);">Collections</div></div>
+      </div>
+      <a href="#editorial" class="btn-primary" style="display:inline-block;text-decoration:none;">Read the Full Story</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-logo">VOGUEISH</span>
+        <p>Redefining contemporary fashion for those who live boldly. Crafted with precision, worn with purpose.</p>
+        <div class="footer-socials">
+          <div class="social-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c8baa0" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="#c8baa0"/></svg>
+          </div>
+          <div class="social-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c8baa0" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </div>
+          <div class="social-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c8baa0" stroke-width="1.5"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+          </div>
+          <div class="social-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c8baa0" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">Women</a></li>
+          <li><a href="#">Men</a></li>
+          <li><a href="#">Accessories</a></li>
+          <li><a href="#">Footwear</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Sale</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Shipping & Returns</a></li>
+          <li><a href="#">Order Tracking</a></li>
+          <li><a href="#">Care Guide</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Brand</h4>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Affiliates</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 VOGUEISH. All rights reserved. Mumbai, India.</span>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Custom Cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    function animCursor() {
+      cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+      requestAnimationFrame(animCursor);
+    }
+    animCursor();
+
+    // Sticky Nav
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.product-card, .cat-item, .review-card, .perk').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(28px)';
+      el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
